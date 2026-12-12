@@ -1,0 +1,22 @@
+test_bad_input_rejected (test_solution.BatteryAndModelTests.test_bad_input_rejected) ... ok
+test_directed_consumption_and_invalid_tours (test_solution.BatteryAndModelTests.test_directed_consumption_and_invalid_tours) ... ok
+test_fixed_point_sums_do_not_depend_on_order (test_solution.BatteryAndModelTests.test_fixed_point_sums_do_not_depend_on_order) ... ok
+test_greedy_against_dp_all_permutations (test_solution.BatteryAndModelTests.test_greedy_against_dp_all_permutations) ... ok
+test_return_edge_and_exact_capacity (test_solution.BatteryAndModelTests.test_return_edge_and_exact_capacity) ... ok
+test_closed_polygon_and_concave (test_solution.GeometryTests.test_closed_polygon_and_concave) ... ok
+test_exact_circle_length (test_solution.GeometryTests.test_exact_circle_length) ... ok
+test_intersection_edge_cases (test_solution.GeometryTests.test_intersection_edge_cases) ... ok
+test_diversity_uses_all_pairs (test_solution.MetricTests.test_diversity_uses_all_pairs) ... ok
+test_dominance_and_duplicate_removal (test_solution.MetricTests.test_dominance_and_duplicate_removal) ... ok
+test_hypervolume_known_overlap (test_solution.MetricTests.test_hypervolume_known_overlap) ... ok
+test_bb_equals_exhaustive_front_for_three_instances (test_solution.OptimizerTests.test_bb_equals_exhaustive_front_for_three_instances) ... ok
+test_bounds_below_every_completion (test_solution.OptimizerTests.test_bounds_below_every_completion) ... ok
+test_dataset_witnesses_and_no_fly (test_solution.OptimizerTests.test_dataset_witnesses_and_no_fly) ... ok
+test_sa_reproducibility_and_preserved_seed_front (test_solution.OptimizerTests.test_sa_reproducibility_and_preserved_seed_front) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.120s
+
+OK
+
+OK: 60 ejecuciones, 414 soluciones factibles, archivos no dominados y HV3 comprobados.

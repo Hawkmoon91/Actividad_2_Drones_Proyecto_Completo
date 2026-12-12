@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="470">
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" font-size="14">
+<text x="425" y="28" text-anchor="middle" font-size="20">Frontera observada N=25, semilla 101</text>
+<path d="M80.0,70 V360 M80,360.0 H730" stroke="#e1e6ec"/>
+<text x="80.0" y="385" text-anchor="middle">401</text>
+<text x="70" y="364.0" text-anchor="end">107</text>
+<path d="M242.5,70 V360 M80,287.5 H730" stroke="#e1e6ec"/>
+<text x="242.5" y="385" text-anchor="middle">441</text>
+<text x="70" y="291.5" text-anchor="end">129</text>
+<path d="M405.0,70 V360 M80,215.0 H730" stroke="#e1e6ec"/>
+<text x="405.0" y="385" text-anchor="middle">481</text>
+<text x="70" y="219.0" text-anchor="end">151</text>
+<path d="M567.5,70 V360 M80,142.5 H730" stroke="#e1e6ec"/>
+<text x="567.5" y="385" text-anchor="middle">520</text>
+<text x="70" y="146.5" text-anchor="end">173</text>
+<path d="M730.0,70 V360 M80,70.0 H730" stroke="#e1e6ec"/>
+<text x="730.0" y="385" text-anchor="middle">560</text>
+<text x="70" y="74.0" text-anchor="end">195</text>
+<circle cx="357.2568496882476" cy="341.3602302239621" r="5.8" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="344.6353829703684" cy="287.1951093456828" r="5.8" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="232.6749144901043" cy="240.29286657101215" r="5.8" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="301.8016678043216" cy="285.75743874997465" r="5.8" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="229.02710954315737" cy="237.2329991057733" r="5.8" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="205.37708336678037" cy="183.244461425492" r="5.8" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="208.56459906447887" cy="203.7892988992227" r="5.8" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="246.32109878246803" cy="260.6702397068198" r="5.8" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="401.0305131311744" cy="357.6517988147554" r="5.8" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<text x="90" y="450" fill="#125a9c">B&amp;B</text>
+<circle cx="479.90142764844245" cy="148.62805360404903" r="6.5" fill="#d97706" fill-opacity="0.55" stroke="#d97706"/>
+<circle cx="471.36589084580703" cy="143.74236303352342" r="6.5" fill="#d97706" fill-opacity="0.55" stroke="#d97706"/>
+<circle cx="656.1104025777031" cy="239.7938833315689" r="6.5" fill="#d97706" fill-opacity="0.55" stroke="#d97706"/>
+<circle cx="730.0" cy="265.2696986658678" r="6.5" fill="#d97706" fill-opacity="0.55" stroke="#d97706"/>
+<circle cx="291.65085548306365" cy="70.0" r="5.8" fill="#d97706" fill-opacity="0.55" stroke="#d97706"/>
+<circle cx="613.315973630239" cy="171.3884148085747" r="6.5" fill="#d97706" fill-opacity="0.55" stroke="#d97706"/>
+<text x="315" y="450" fill="#d97706">Geométrico</text>
+<circle cx="316.270565891383" cy="307.90987377212764" r="5.8" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<circle cx="181.36371882221636" cy="249.9344607272293" r="5.1" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<circle cx="103.65002617637698" cy="230.10936978414674" r="5.1" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<circle cx="80.0" cy="176.12083210386544" r="5.1" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<circle cx="152.42201442406432" cy="247.27959541308996" r="5.1" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<circle cx="107.29783112332368" cy="233.16923724938567" r="5.1" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<circle cx="364.25094295397537" cy="360.0" r="5.8" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<circle cx="250.8139776242216" cy="274.46392324516455" r="5.8" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<circle cx="294.90471715924724" cy="290.7504163672771" r="5.8" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<text x="540" y="450" fill="#16806a">SA</text>
+<text x="425" y="413" text-anchor="middle">Distancia (100 m); radio del punto = 3 + 0,7 recargas</text>
+<text transform="translate(18,225) rotate(-90)" text-anchor="middle">Riesgo sintético</text>
+</g></svg>

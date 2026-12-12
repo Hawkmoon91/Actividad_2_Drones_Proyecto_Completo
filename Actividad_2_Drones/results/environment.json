@@ -1,0 +1,40 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "logical_cpus": 16,
+  "command": [
+    "run.py",
+    "--replicas",
+    "5",
+    "--bb-seconds",
+    "5",
+    "--iterations",
+    "24000",
+    "--attempts",
+    "160",
+    "--output",
+    "results"
+  ],
+  "clock": "perf_counter; incluye carga JSON, grafo y optimizador; excluye importaciones, proceso e informes",
+  "memory": "RSS pico de proceso nuevo: PeakWorkingSetSize en Windows, ru_maxrss en Unix; incluye interprete",
+  "parameters": {
+    "instance": [
+      "C:\\Users\\Usuario-Nuevo\\Documents\\Codex\\2026-12-12\\new-chat-2\\Actividad_2_Drones\\instances\\N10.json",
+      "C:\\Users\\Usuario-Nuevo\\Documents\\Codex\\2026-12-12\\new-chat-2\\Actividad_2_Drones\\instances\\N15.json",
+      "C:\\Users\\Usuario-Nuevo\\Documents\\Codex\\2026-12-12\\new-chat-2\\Actividad_2_Drones\\instances\\N20.json",
+      "C:\\Users\\Usuario-Nuevo\\Documents\\Codex\\2026-12-12\\new-chat-2\\Actividad_2_Drones\\instances\\N25.json"
+    ],
+    "replicas": 5,
+    "bb_seconds": 5.0,
+    "iterations": 24000,
+    "attempts": 160,
+    "output": "results",
+    "worker": false,
+    "algorithm": null,
+    "seed": 101
+  },
+  "generated_at_utc": "2026-12-12T11:47:22Z",
+  "cpu_model": "AMD Ryzen 7 5700X 8-Core Processor"
+}

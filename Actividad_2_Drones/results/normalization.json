@@ -1,0 +1,74 @@
+{
+  "10": {
+    "lo": [
+      317.401232,
+      86.174932,
+      2
+    ],
+    "hi": [
+      439.394218,
+      178.323497,
+      4
+    ],
+    "reference_normalized": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "definition": "min/max compartidos de todas las salidas y replicas de esta instancia; no es una frontera optima conocida"
+  },
+  "15": {
+    "lo": [
+      334.56415,
+      93.015659,
+      2
+    ],
+    "hi": [
+      519.73906,
+      188.043142,
+      5
+    ],
+    "reference_normalized": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "definition": "min/max compartidos de todas las salidas y replicas de esta instancia; no es una frontera optima conocida"
+  },
+  "20": {
+    "lo": [
+      374.560165,
+      105.894629,
+      3
+    ],
+    "hi": [
+      596.908186,
+      191.117533,
+      6
+    ],
+    "reference_normalized": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "definition": "min/max compartidos de todas las salidas y replicas de esta instancia; no es una frontera optima conocida"
+  },
+  "25": {
+    "lo": [
+      392.345699,
+      106.555897,
+      3
+    ],
+    "hi": [
+      651.11445,
+      218.321172,
+      6
+    ],
+    "reference_normalized": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "definition": "min/max compartidos de todas las salidas y replicas de esta instancia; no es una frontera optima conocida"
+  }
+}

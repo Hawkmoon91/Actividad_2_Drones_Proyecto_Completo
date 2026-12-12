@@ -1,0 +1,4 @@
+Pendiente de publicación por el estudiante.
+El proyecto está preparado para subirlo, de acuerdo con su indicación.
+No se ha creado ni publicado un repositorio y no se proporciona un enlace ficticio.
+Tras publicarlo, ejecutar: python build_report.py --repo-url URL_REAL

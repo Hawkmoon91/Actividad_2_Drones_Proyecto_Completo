@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "name": "urban_N25",
+  "units": {
+    "xy": "100 m",
+    "distance": "100 m",
+    "risk": "indice sintetico",
+    "energy": "unidad discreta"
+  },
+  "hub": {
+    "id": 0,
+    "xy": [
+      50,
+      50
+    ]
+  },
+  "destinations": [
+    {
+      "id": 1,
+      "xy": [
+        6.724,
+        49.765
+      ],
+      "charger": true
+    },
+    {
+      "id": 2,
+      "xy": [
+        19.114,
+        20.058
+      ],
+      "charger": true
+    },
+    {
+      "id": 3,
+      "xy": [
+        50.226,
+        7.535
+      ],
+      "charger": false
+    },
+    {
+      "id": 4,
+      "xy": [
+        80.572,
+        19.735
+      ],
+      "charger": true
+    },
+    {
+      "id": 5,
+      "xy": [
+        93.344,
+        49.5
+      ],
+      "charger": true
+    },
+    {
+      "id": 6,
+      "xy": [
+        80.245,
+        80.363
+      ],
+      "charger": true
+    },
+    {
+      "id": 7,
+      "xy": [
+        61.419,
+        91.526
+      ],
+      "charger": false
+    },
+    {
+      "id": 8,
+      "xy": [
+        39.253,
+        91.289
+      ],
+      "charger": true
+    },
+    {
+      "id": 9,
+      "xy": [
+        19.112,
+        80.326
+      ],
+      "charger": true
+    },
+    {
+      "id": 10,
+      "xy": [
+        9.928,
+        64.627
+      ],
+      "charger": true
+    },
+    {
+      "id": 11,
+      "xy": [
+        56.665,
+        14.813
+      ],
+      "charger": false
+    },
+    {
+      "id": 12,
+      "xy": [
+        86.403,
+        55.097
+      ],
+      "charger": true
+    },
+    {
+      "id": 13,
+      "xy": [
+        12.688,
+        39.359
+      ],
+      "charger": true
+    },
+    {
+      "id": 14,
+      "xy": [
+        87.129,
+        85.797
+      ],
+      "charger": true
+    },
+    {
+      "id": 15,
+      "xy": [
+        27.554,
+        15.843
+      ],
+      "charger": false
+    },
+    {
+      "id": 16,
+      "xy": [
+        8.051,
+        29.369
+      ],
+      "charger": true
+    },
+    {
+      "id": 17,
+      "xy": [
+        90.208,
+        73.099
+      ],
+      "charger": true
+    },
+    {
+      "id": 18,
+      "xy": [
+        91.898,
+        41.721
+      ],
+      "charger": true
+    },
+    {
+      "id": 19,
+      "xy": [
+        13.941,
+        87.639
+      ],
+      "charger": false
+    },
+    {
+      "id": 20,
+      "xy": [
+        87.799,
+        92.064
+      ],
+      "charger": true
+    },
+    {
+      "id": 21,
+      "xy": [
+        30.949,
+        78.432
+      ],
+      "charger": true
+    },
+    {
+      "id": 22,
+      "xy": [
+        77.808,
+        90.142
+      ],
+      "charger": true
+    },
+    {
+      "id": 23,
+      "xy": [
+        26.43,
+        92.968
+      ],
+      "charger": false
+    },
+    {
+      "id": 24,
+      "xy": [
+        67.034,
+        92.98
+      ],
+      "charger": true
+    },
+    {
+      "id": 25,
+      "xy": [
+        27.361,
+        26.06
+      ],
+      "charger": true
+    }
+  ],
+  "no_fly": [
+    [
+      [
+        25,
+        28
+      ],
+      [
+        39,
+        28
+      ],
+      [
+        39,
+        40
+      ],
+      [
+        25,
+        40
+      ]
+    ],
+    [
+      [
+        63,
+        21
+      ],
+      [
+        76,
+        21
+      ],
+      [
+        76,
+        38
+      ],
+      [
+        63,
+        38
+      ]
+    ],
+    [
+      [
+        48,
+        66
+      ],
+      [
+        64,
+        66
+      ],
+      [
+        64,
+        80
+      ],
+      [
+        48,
+        80
+      ]
+    ]
+  ],
+  "sensitive": [
+    {
+      "center": [
+        45,
+        47
+      ],
+      "radius": 18,
+      "weight": 2.8
+    },
+    {
+      "center": [
+        80,
+        66
+      ],
+      "radius": 14,
+      "weight": 2.0
+    }
+  ],
+  "battery_capacity": 120,
+  "wind": 0.28,
+  "scales": [
+    1000,
+    1000,
+    30
+  ],
+  "generation": {
+    "seed": 20261212,
+    "nested": true,
+    "note": "N cuenta destinos; el hub es un vertice adicional."
+  },
+  "feasibility_witness": {
+    "route": [
+      12,
+      5,
+      4,
+      18,
+      20,
+      14,
+      17,
+      6,
+      22,
+      24,
+      7,
+      8,
+      21,
+      23,
+      19,
+      9,
+      10,
+      1,
+      13,
+      16,
+      2,
+      15,
+      25,
+      3,
+      11
+    ],
+    "objectives": [
+      452.723304,
+      195.347759,
+      4
+    ],
+    "recharge_at": [
+      18,
+      24,
+      13,
+      25
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="470">
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" font-size="14">
+<text x="425" y="28" text-anchor="middle" font-size="20">Frontera observada N=15, semilla 101</text>
+<path d="M80.0,70 V360 M80,360.0 H730" stroke="#e1e6ec"/>
+<text x="80.0" y="385" text-anchor="middle">335</text>
+<text x="70" y="364.0" text-anchor="end">93</text>
+<path d="M242.5,70 V360 M80,287.5 H730" stroke="#e1e6ec"/>
+<text x="242.5" y="385" text-anchor="middle">370</text>
+<text x="70" y="291.5" text-anchor="end">117</text>
+<path d="M405.0,70 V360 M80,215.0 H730" stroke="#e1e6ec"/>
+<text x="405.0" y="385" text-anchor="middle">405</text>
+<text x="70" y="219.0" text-anchor="end">141</text>
+<path d="M567.5,70 V360 M80,142.5 H730" stroke="#e1e6ec"/>
+<text x="567.5" y="385" text-anchor="middle">440</text>
+<text x="70" y="146.5" text-anchor="end">164</text>
+<path d="M730.0,70 V360 M80,70.0 H730" stroke="#e1e6ec"/>
+<text x="730.0" y="385" text-anchor="middle">475</text>
+<text x="70" y="74.0" text-anchor="end">188</text>
+<circle cx="126.53290069141501" cy="269.3876538853502" r="5.1" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="302.72040227811283" cy="360.0" r="5.1" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="256.1875015866975" cy="296.94902200029856" r="5.1" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="123.6233947255748" cy="166.93541078005816" r="4.4" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<circle cx="80.0" cy="206.33667588564873" r="5.1" fill="#125a9c" fill-opacity="0.55" stroke="#125a9c"/>
+<text x="90" y="450" fill="#125a9c">B&amp;B</text>
+<circle cx="485.37793389297286" cy="156.37730318501644" r="5.8" fill="#d97706" fill-opacity="0.55" stroke="#d97706"/>
+<circle cx="581.7936175678017" cy="186.8641813863469" r="5.8" fill="#d97706" fill-opacity="0.55" stroke="#d97706"/>
+<circle cx="436.7802590003905" cy="70.0" r="5.8" fill="#d97706" fill-opacity="0.55" stroke="#d97706"/>
+<circle cx="729.7302582016932" cy="208.38761582267728" r="5.8" fill="#d97706" fill-opacity="0.55" stroke="#d97706"/>
+<circle cx="730.0" cy="224.03552454398897" r="5.8" fill="#d97706" fill-opacity="0.55" stroke="#d97706"/>
+<text x="315" y="450" fill="#d97706">Geométrico</text>
+<circle cx="149.30630152131855" cy="120.43234492488867" r="4.4" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<circle cx="302.72040227811283" cy="360.0" r="5.1" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<circle cx="256.1875015866975" cy="296.94902200029856" r="5.1" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<circle cx="126.53290069141501" cy="269.3876538853502" r="5.1" fill="#16806a" fill-opacity="0.55" stroke="#16806a"/>
+<text x="540" y="450" fill="#16806a">SA</text>
+<text x="425" y="413" text-anchor="middle">Distancia (100 m); radio del punto = 3 + 0,7 recargas</text>
+<text transform="translate(18,225) rotate(-90)" text-anchor="middle">Riesgo sintético</text>
+</g></svg>
