@@ -1,6 +1,0 @@
-https://github.com/Hawkmoon91/Actividad_2_Drones_Proyecto_Completo
-
-Panel generado: results/panel_resultados.html
-Acceso directo tras extraer el proyecto: ABRIR_RESULTADOS.html
-Regenerar usando las mediciones guardadas: python visualizar_resultados.py
-Generar nuevas mediciones y su panel: python run.py
