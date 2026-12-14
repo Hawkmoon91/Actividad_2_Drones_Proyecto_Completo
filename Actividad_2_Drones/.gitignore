@@ -5,3 +5,6 @@ pilot/
 results_custom/
 exact_N10/
 tmp/
+/docs/
+*.docx
+*.pdf

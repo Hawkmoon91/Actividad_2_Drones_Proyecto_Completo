@@ -2,7 +2,7 @@
 
 **Autor:** Juan Parrales Amuedo · **Asignatura:** Diseño Avanzado de Algoritmos.
 
-Comparación de branch-and-bound multiobjetivo, inserción geométrica y simulated annealing multipeso sobre cuatro instancias de 10, 15, 20 y 25 destinos. Incluye cinco réplicas por técnica e instancia, resultados medidos, código, pruebas y memoria en Word.
+Comparación de branch-and-bound multiobjetivo, inserción geométrica y simulated annealing multipeso sobre cuatro instancias de 10, 15, 20 y 25 destinos. Incluye cinco réplicas por técnica e instancia, resultados medidos, código y pruebas.
 
 ## Panel de resultados
 
@@ -16,10 +16,7 @@ El [panel autónomo](Actividad_2_Drones/results/panel_resultados.html) también 
 
 ## Documentación y resultados
 
-- [Memoria editable en Word](Actividad_2_Drones/docs/Actividad_2_Drones_Juan_Parrales.docx).
-- [Copia PDF de siete páginas](Actividad_2_Drones/docs/Actividad_2_Drones_Juan_Parrales.pdf).
 - [Guía técnica completa: modelo, algoritmos, métricas y ejecución](Actividad_2_Drones/README.md).
-- [Correspondencia con los apuntes docentes](Actividad_2_Drones/docs/FUENTES.md).
 - [Resumen para Excel en español](Actividad_2_Drones/results/resumen_legible.csv).
 - [Mediciones originales](Actividad_2_Drones/results/runs.json) y [resumen estadístico](Actividad_2_Drones/results/summary.csv).
 
@@ -49,4 +46,4 @@ python -m unittest discover -s tests -v
 python verify_results.py
 ```
 
-Las carpetas `exact_bb/`, `geo_heuristic/` y `metaheuristic/` contienen los tres métodos; `instances/` contiene el dataset; `results/`, las mediciones y figuras; y `docs/`, la memoria. Las instancias son sintéticas y los resultados corresponden a las configuraciones y al equipo documentados. B&B completó la búsqueda para N=10 y N=15; para N=20 y N=25 alcanzó el límite temporal y sus fronteras no están certificadas.
+Las carpetas `exact_bb/`, `geo_heuristic/` y `metaheuristic/` contienen los tres métodos; `instances/` contiene el dataset y `results/`, las mediciones y figuras. Las instancias son sintéticas y los resultados corresponden a las configuraciones y al equipo documentados. B&B completó la búsqueda para N=10 y N=15; para N=20 y N=25 alcanzó el límite temporal y sus fronteras no están certificadas.

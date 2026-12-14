@@ -9,7 +9,7 @@
 
 El modo en vivo comprueba cada 1,5 segundos los cambios en `results/runs.json`, las instancias y los datos del entorno. Recalcula las métricas y regenera el panel y `results/resumen_legible.csv`. Si la lectura falla, conserva la última vista válida y muestra un aviso. El HTML descargado por separado es una copia estática. Los cambios locales no se publican automáticamente en GitHub.
 
-La fuente de mediciones es `runs.json`. Los ficheros `summary.json`, `normalization.json` y los CSV son productos derivados. Editarlos por separado no cambia el panel. Para otros resultados, usa `python visualizar_resultados.py --live --results otra_carpeta` y, si corresponde, indica los archivos de instancia con `--instances`. Para actualizar las figuras SVG independientes y el resto de informes experimentales, ejecuta `python run.py`. El Word y el PDF se mantienen como documentos de la entrega.
+La fuente de mediciones es `runs.json`. Los ficheros `summary.json`, `normalization.json` y los CSV son productos derivados. Editarlos por separado no cambia el panel. Para otros resultados, usa `python visualizar_resultados.py --live --results otra_carpeta` y, si corresponde, indica los archivos de instancia con `--instances`. Para actualizar las figuras SVG independientes y el resto de informes experimentales, ejecuta `python run.py`. La memoria se entrega por separado en el aula virtual.
 
 El panel permite:
 
@@ -36,7 +36,7 @@ python run.py
 
 El CSV `results/resumen_legible.csv` tiene encabezados en español, separador `;` y números con coma decimal para importarlo en Excel. Los JSON y CSV originales conservan todos los detalles científicos. La selección de rutas muestra una réplica concreta; no mezcla las cinco como si fueran una sola ejecución.
 
-Implementación de tres enfoques sobre el mismo grafo dirigido: branch-and-bound multiobjetivo, inserción geométrica en el grafo de visibilidad y simulated annealing multipeso con archivo Pareto. Se entregan cuatro instancias, resultados medidos de cinco réplicas, gráficas SVG, pruebas automatizadas y una memoria de siete páginas.
+Implementación de tres enfoques sobre el mismo grafo dirigido: branch-and-bound multiobjetivo, inserción geométrica en el grafo de visibilidad y simulated annealing multipeso con archivo Pareto. Se entregan cuatro instancias, resultados medidos de cinco réplicas, gráficas SVG y pruebas automatizadas.
 
 ## Ejecutar
 
@@ -68,13 +68,11 @@ instances/        N10.json, N15.json, N20.json y N25.json
 tests/            Oráculos exhaustivos, batería, geometría y métricas
 results/          Resultados originales, CSV, entorno y figuras
 results/panel_resultados.html  Panel interactivo autónomo
-docs/             Memoria PDF y correspondencia con los apuntes
 run.py            Comando único de experimentación
 visualizar_resultados.py  Regenerar el panel sin ejecutar optimizadores
 ABRIR_RESULTADOS.html  Acceso directo al panel del proyecto extraído
 generate_instances.py  Generador determinista y testigos de factibilidad
 verify_results.py Validación de todas las soluciones guardadas
-build_report.py   Generador opcional de la memoria PDF
 ```
 
 ## Modelo y decisiones explícitas
@@ -126,23 +124,3 @@ Para cada uno de distancia, riesgo y energía, la suma de mínimos arcos salient
 - La razón de HV respecto a la unión no dominada observada permite contextualizar la calidad; esa unión **no es el frente óptimo conocido** cuando no existe certificado. Los gráficos de fronteras muestran solo la semilla 101, con el número de recargas codificado por el radio; no mezclan las cinco réplicas como una sola salida.
 - Todos parten de su propio cálculo geométrico con la misma semilla e intentos. El SA incluye ese coste y retiene sus soluciones. Se comparan configuraciones de trabajo publicadas, **no presupuestos temporales iguales**; el ranking no demuestra superioridad general de un método.
 
-## Memoria y fuentes
-
-La memoria está en `docs/Actividad_2_Drones_Juan_Parrales.docx`, con copia PDF de siete páginas. El panel complementa esa memoria y permite explorar las mismas mediciones. Los PDF facilitados son la fuente principal. Hay discrepancias entre los títulos y parte de sus contenidos; `docs/FUENTES.md` identifica las páginas realmente utilizadas. Solo se añade una referencia primaria complementaria para el indicador de hipervolumen.
-
-Para generar un PDF a partir de las mediciones con el generador base, opcionalmente:
-
-```bash
-python -m pip install -r requirements-report.txt
-python build_report.py
-```
-
-El núcleo y el panel no requieren instalar este paquete. Se usa ReportLab exclusivamente para generar el PDF base; las figuras SVG, el panel y los experimentos no lo importan. La edición de presentación del Word se entrega como documento editable y no se sobrescribe al ejecutar el programa.
-
-## Repositorio y actualización
-
-Repositorio del trabajo: https://github.com/Hawkmoon91/Actividad_2_Drones_Proyecto_Completo.
-
-Para actualizarlo, subir el contenido de esta carpeta al repositorio, incluyendo `common/dashboard.py`, `common/dashboard_template.html`, `visualizar_resultados.py`, `ABRIR_RESULTADOS.html`, `run.py` y el panel generado. El navegador de archivos de GitHub puede mostrar el código del HTML: para usar el panel, descargarlo y abrirlo en el navegador.
-
-El panel es una herramienta adicional de consulta. La entrega académica mantiene la memoria PDF de hasta siete páginas, código, dataset, cinco réplicas y los gráficos exigidos por el enunciado.
