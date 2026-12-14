@@ -1,118 +1,52 @@
 # Actividad 2. Planificación multiobjetivo de rutas de drones
 
-**Autor:** Juan Parrales Amuedo. Asignatura: Diseño Avanzado de Algoritmos.
+**Autor:** Juan Parrales Amuedo · **Asignatura:** Diseño Avanzado de Algoritmos.
 
-Implementación de tres enfoques sobre el mismo grafo dirigido: branch-and-bound multiobjetivo, inserción geométrica en el grafo de visibilidad y simulated annealing multipeso con archivo Pareto. Se entregan cuatro instancias, resultados medidos de cinco réplicas, gráficas SVG, pruebas automatizadas y una memoria de siete páginas.
+Comparación de branch-and-bound multiobjetivo, inserción geométrica y simulated annealing multipeso sobre cuatro instancias de 10, 15, 20 y 25 destinos. Incluye cinco réplicas por técnica e instancia, resultados medidos, código, pruebas y memoria en Word.
 
-## Ejecutar
+## Ver los resultados con gráficos
 
-Requiere Python 3.10 o posterior. El núcleo y las gráficas SVG usan solo la biblioteca estándar. Comprobado con la versión registrada en `results/environment.json`.
+1. Pulsa **Code → Download ZIP** y extrae el archivo descargado.
+2. Entra en la carpeta **`Actividad_2_Drones`** del proyecto extraído.
+3. Abre **`ABRIR_RESULTADOS.html`** con doble clic.
+
+El panel funciona sin instalar Python, sin servidor y sin conexión a Internet. Permite comparar tiempo, memoria, hipervolumen y diversidad; seleccionar una réplica y un punto de Pareto; ver su ruta, zonas restringidas, recargas y batería; y exportar gráficos SVG y datos CSV. Identifica las ejecuciones de B&B que alcanzaron el límite y carecen de certificado de optimalidad.
+
+El [panel autónomo](Actividad_2_Drones/results/panel_resultados.html) también se puede descargar y abrir por separado. GitHub muestra el código fuente del HTML; para usar los controles hay que abrir el archivo descargado en un navegador.
+
+## Documentación y resultados
+
+- [Memoria editable en Word](Actividad_2_Drones/docs/Actividad_2_Drones_Juan_Parrales.docx).
+- [Copia PDF de siete páginas](Actividad_2_Drones/docs/Actividad_2_Drones_Juan_Parrales.pdf).
+- [Guía técnica completa: modelo, algoritmos, métricas y ejecución](Actividad_2_Drones/README.md).
+- [Correspondencia con los apuntes docentes](Actividad_2_Drones/docs/FUENTES.md).
+- [Resumen para Excel en español](Actividad_2_Drones/results/resumen_legible.csv).
+- [Mediciones originales](Actividad_2_Drones/results/runs.json) y [resumen estadístico](Actividad_2_Drones/results/summary.csv).
+
+Ejemplo de la gráfica de tiempo, disponible junto con las de calidad y las fronteras de Pareto en el panel:
+
+![Tiempo de ejecución por número de destinos](Actividad_2_Drones/results/figures/time.svg)
+
+## Ejecutar el código
+
+Requiere Python 3.10 o posterior. El núcleo y el panel usan solo la biblioteca estándar. Todos los comandos siguientes se ejecutan dentro de `Actividad_2_Drones`:
 
 ```bash
+cd Actividad_2_Drones
 python run.py
 ```
 
-El comando genera las instancias si faltan, ejecuta las 60 pruebas experimentales (4 tamaños × 3 técnicas × 5 réplicas) y escribe `results/`. Puede tardar más en otro ordenador. B&B usa un límite de 5 s por ejecución, que incluye su inicialización geométrica. Un proceso independiente mide cada réplica. El tiempo excluye la creación del proceso, las importaciones y la elaboración de informes, e incluye la lectura JSON, el grafo de visibilidad y la búsqueda.
+`run.py` ejecuta las 60 pruebas experimentales y genera los resultados y el panel. Para regenerar únicamente la presentación a partir de las mediciones guardadas:
 
 ```bash
-python run.py --instance instances/N10.json --replicas 5 --output results_custom
-python run.py --instance instances/N10.json --bb-seconds 0 --replicas 1 --output exact_N10
+python visualizar_resultados.py
+```
+
+Para comprobar la implementación y las soluciones guardadas:
+
+```bash
 python -m unittest discover -s tests -v
 python verify_results.py
 ```
 
-`--bb-seconds 0` elimina el límite y solo termina al agotar el árbol; para N grandes puede ser inabordable. Los argumentos `--attempts 160` y `--iterations 24000` controlan los intentos geométricos y las propuestas SA. Una salida vacía indica que la heurística no halló una ruta, no demuestra que la instancia sea infactible. Solo B&B agotado puede certificarlo.
-
-## Estructura
-
-```text
-exact_bb/          Búsqueda exacta, cotas y etiquetas de batería
-geo_heuristic/     Inserción visible multiarranque
-metaheuristic/     Simulated annealing multipeso
-common/           Geometría, modelo, Pareto, métricas y SVG
-instances/        N10.json, N15.json, N20.json y N25.json
-tests/            Oráculos exhaustivos, batería, geometría y métricas
-results/          Resultados originales, CSV, entorno y figuras
-docs/             Memoria PDF y correspondencia con los apuntes
-run.py            Comando único de experimentación
-generate_instances.py  Generador determinista y testigos de factibilidad
-verify_results.py Validación de todas las soluciones guardadas
-build_report.py   Generador opcional de la memoria PDF
-```
-
-## Modelo y decisiones explícitas
-
-- N cuenta **destinos**; hay N+1 vértices al añadir el hub 0. Cada destino se visita una sola vez. Una parte de los destinos ofrece recarga, que puede utilizarse o no en esa visita. No hay estaciones independientes ni visitas repetidas: esta elección evita contradecir el circuito Hamiltoniano pedido. Los índices de los destinos son sus posiciones (1 a N); `id` es descriptivo.
-- Cada arco representa un vuelo rectilíneo visible. Si cruza o toca un polígono no-fly cerrado, no existe. No se crean puntos de rodeo ni se contraen caminos que atraviesen otros destinos. Un obstáculo puede obligar a cambiar el orden o hacer imposible un circuito.
-- Distancia euclídea; riesgo sintético = 0,02 × distancia + suma de longitud del tramo dentro de cada disco sensible × su peso. Las zonas sensibles admiten vuelo; los polígonos no-fly lo prohíben. El riesgo es un índice académico, no una probabilidad de accidente.
-- Energía dirigida = techo(distancia × [1 + wind × desplazamiento_x/distancia]). El viento provoca consumos distintos según el sentido. Capacidad B=120 en las instancias entregadas. Recarga completa e instantánea; consumo positivo e independiente de la carga. No se cuenta la carga inicial ni la llegada final al hub.
-- Distancia y riesgo de cada arco se redondean a 10⁻⁶ unidades y se acumulan como enteros de punto fijo; la dominancia y las cotas se comparan exactamente. Así no se duplican puntos por el orden de las sumas en coma flotante. Las salidas se convierten a unidades legibles. El error máximo de cuantización por circuito es (N+1) × 0,5 × 10⁻⁶ por objetivo, sin incluir el error de evaluación geométrica. B&B es exacto para este modelo cuantizado.
-- Los tres objetivos que se minimizan son distancia, riesgo y número de paradas de recarga. El consumo es una restricción de recurso; no se confunde con el tercer objetivo.
-- Un archivo externo conserva todos los vectores no dominados encontrados, con un representante por vector. La opción de frontera de Pareto cumple la alternativa del enunciado; **no se presenta SA como una implementación de NSGA-II**.
-- Las instancias son sintéticas y anidadas; no hay una muestra de ciudades ni datos operativos reales. Diez anclas periféricas evitan destinos aislados; los quince puntos adicionales se generan en una banda exterior con semilla fija. Tres polígonos permanecen constantes. La factibilidad se comprueba con un testigo que los optimizadores no consultan.
-
-## Formato JSON
-
-```json
-{
-  "name": "ejemplo",
-  "hub": {"xy": [50, 50]},
-  "destinations": [
-    {"id": 1, "xy": [10, 50], "charger": true},
-    {"id": 2, "xy": [12, 70], "charger": false}
-  ],
-  "no_fly": [[[25, 28], [39, 28], [39, 40], [25, 40]]],
-  "sensitive": [{"center": [45, 47], "radius": 18, "weight": 2.8}],
-  "battery_capacity": 120,
-  "wind": 0.28,
-  "scales": [1000, 1000, 30]
-}
-```
-
-Los pesos vectoriales se derivan de las coordenadas y los parámetros anteriores. Las escalas fijas guían las ponderaciones de búsqueda; no son las usadas posteriormente para normalizar las métricas. Los cuatro datasets cumplen N=10,15,20,25 y tres polígonos. El ejemplo mínimo ilustra el formato, no sustituye al dataset obligatorio.
-
-## Exactitud y cotas
-
-En un estado (último destino, conjunto pendiente, prefijo) se conservan etiquetas no dominadas (recargas, energía restante). Menos recargas y más batería dominan una etiqueta peor, porque dejan las mismas continuaciones disponibles. Cada llegada a un cargador genera dos opciones: continuar o recargar completamente.
-
-Para cada uno de distancia, riesgo y energía, la suma de mínimos arcos salientes y la suma de mínimos entrantes son relajaciones: todo sufijo Hamiltoniano debe elegir un arco de cada origen y de cada destino de ese subproblema. Su máximo es una cota inferior. La recarga se acota suponiendo que puede hacerse en cualquier punto. Solo se poda si un vector factible conocido cubre esa cota. Las ponderaciones solo ordenan la expansión; no descartan puntos Pareto no soportados.
-
-`info.status=complete` acredita el agotamiento del árbol para ese modelo. `time_limit` deja una frontera aproximada sin garantía de optimalidad ni brecha certificada. No debe interpretarse como una solución exacta. La búsqueda exhaustiva se contrasta con todas las permutaciones de tres problemas de seis destinos; la planificación de batería se contrasta con un oráculo de programación dinámica independiente.
-
-## Métricas y comparación
-
-- `time_s`: tiempo de pared de cada ejecución con `perf_counter`. Se publican media y desviación estándar muestral de cinco réplicas. Las semillas 101–105 están emparejadas entre técnicas.
-- `peak_rss_mib`: pico RSS total de un proceso nuevo, incluyendo el intérprete y el grafo. En Windows se usa `PeakWorkingSetSize`; en Unix, `ru_maxrss`. MiB=2²⁰ bytes. La tabla incluye media, desviación y máximo observado. No es memoria incremental exclusiva del algoritmo.
-- Una normalización min/max común a las quince salidas de cada instancia (3 técnicas × 5 réplicas) permite comparar técnicas en ese tamaño. Se guardan los límites en `normalization.json`. Si un objetivo es constante se usa denominador 1 y su valor normalizado es 0. No se comparan volúmenes absolutos entre ciudades distintas.
-- HV3 = volumen exacto dominado en distancia, riesgo y recargas normalizados, respecto a (1,1;1,1;1,1). HV2 se publica también como proyección distancia-riesgo. No se pierde el tercer objetivo en el análisis principal.
-- Diversidad = media de la distancia euclídea normalizada de todos los pares de vectores del archivo. Para menos de dos puntos, `null`. Mayor separación puede indicar cobertura amplia, pero también huecos; no equivale por sí misma a mayor calidad.
-- La razón de HV respecto a la unión no dominada observada permite contextualizar la calidad; esa unión **no es el frente óptimo conocido** cuando no existe certificado. Los gráficos de fronteras muestran solo la semilla 101, con el número de recargas codificado por el radio; no mezclan las cinco réplicas como una sola salida.
-- Todos parten de su propio cálculo geométrico con la misma semilla e intentos. El SA incluye ese coste y retiene sus soluciones. Se comparan configuraciones de trabajo publicadas, **no presupuestos temporales iguales**; el ranking no demuestra superioridad general de un método.
-
-## Memoria y fuentes
-
-La memoria final está en `docs/Actividad_2_Drones_Juan_Parrales.pdf`. Los PDF facilitados son la fuente principal. Hay discrepancias entre los títulos y parte de sus contenidos; `docs/FUENTES.md` identifica las páginas realmente utilizadas. Solo se añade una referencia primaria complementaria para el indicador de hipervolumen.
-
-Para regenerar la memoria, opcionalmente:
-
-```bash
-python -m pip install -r requirements-report.txt
-python build_report.py
-```
-
-El núcleo no requiere instalar este paquete. Se usa ReportLab exclusivamente para generar la memoria; las figuras SVG y los experimentos no lo importan.
-
-## Preparado para GitHub o GitLab
-
-Este paquete se entrega listo para crear un repositorio nuevo. No se ha publicado y no se inventa una URL. Cuando esté creado, subir esta carpeta (no los apuntes docentes), añadir su URL a `docs/REPOSITORIO.txt` y pasar `--repo-url URL` a `build_report.py` para incorporar el enlace verificado a la memoria.
-
-```bash
-git init
-git add .
-git commit -m "Actividad 2: rutas multiobjetivo de drones"
-git branch -M main
-git remote add origin URL_REAL_DEL_REPOSITORIO
-git push -u origin main
-```
-
-Sustituir `URL_REAL_DEL_REPOSITORIO` por la URL del repositorio vacío creado en la cuenta del estudiante. Revisar la memoria antes de la entrega en el aula virtual.
+Las carpetas `exact_bb/`, `geo_heuristic/` y `metaheuristic/` contienen los tres métodos; `instances/` contiene el dataset; `results/`, las mediciones y figuras; y `docs/`, la memoria. Las instancias son sintéticas y los resultados corresponden a las configuraciones y al equipo documentados. B&B completó la búsqueda para N=10 y N=15; para N=20 y N=25 alcanzó el límite temporal y sus fronteras no están certificadas.

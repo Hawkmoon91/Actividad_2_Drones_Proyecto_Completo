@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+pilot/
+results_custom/
+exact_N10/
+tmp/

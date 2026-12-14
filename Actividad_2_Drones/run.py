@@ -167,7 +167,10 @@ def main():
             scales=[inst.scales[0]/PRECISION,inst.scales[1]/PRECISION,inst.scales[2]]
             s=min(trial['solutions'],key=lambda x:sum(a/b for a,b in zip(x['objectives'],scales)))
             route_svg(figures/f'route_N{n}.svg',inst,s)
-    print(f'Resultados verificados en {out}')
+    from common.dashboard import build_dashboard
+    dashboard=build_dashboard(out,args.instance)
+    print(f'Resultados guardados en {out}')
+    print(f'Panel visual: {dashboard}')
 
 
 if __name__=='__main__':

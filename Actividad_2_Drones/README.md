@@ -2,6 +2,35 @@
 
 **Autor:** Juan Parrales Amuedo. Asignatura: Diseño Avanzado de Algoritmos.
 
+## Ver los resultados con gráficos
+
+**Extrae el ZIP y abre `ABRIR_RESULTADOS.html` con doble clic.** El panel ya contiene los resultados guardados: no necesitas instalar Python, conexión a Internet ni un servidor para consultarlo.
+
+El panel permite:
+
+- Comparar tiempo, memoria, hipervolumen y diversidad para 10, 15, 20 y 25 destinos, con medias y desviaciones estándar.
+- Distinguir resultados certificados de búsquedas B&B que alcanzaron el límite.
+- Elegir una réplica y seleccionar puntos de Pareto para ver la ruta correspondiente.
+- Explorar A, B y C en el ejemplo certificado de diez destinos y entender qué se gana y qué se sacrifica.
+- Ver zonas no-fly, zonas sensibles, cargadores y recargas usadas, además del nivel de batería durante todo el recorrido.
+- Consultar las tres gráficas exigidas en el enunciado y descargar gráficos SVG o datos CSV.
+
+El archivo autónomo está en `results/panel_resultados.html`; también puede copiarse o compartirse por separado. Los mapas son sintéticos y los resultados proceden del experimento, no de una simulación animada o de datos inventados para la interfaz.
+
+Para actualizar el panel usando las mediciones guardadas, sin repetir las búsquedas:
+
+```bash
+python visualizar_resultados.py
+```
+
+Para generar nuevos experimentos y su panel automáticamente:
+
+```bash
+python run.py
+```
+
+El CSV `results/resumen_legible.csv` tiene encabezados en español, separador `;` y números con coma decimal para importarlo en Excel. Los JSON y CSV originales conservan todos los detalles científicos. La selección de rutas muestra una réplica concreta; no mezcla las cinco como si fueran una sola ejecución.
+
 Implementación de tres enfoques sobre el mismo grafo dirigido: branch-and-bound multiobjetivo, inserción geométrica en el grafo de visibilidad y simulated annealing multipeso con archivo Pareto. Se entregan cuatro instancias, resultados medidos de cinco réplicas, gráficas SVG, pruebas automatizadas y una memoria de siete páginas.
 
 ## Ejecutar
@@ -33,8 +62,11 @@ common/           Geometría, modelo, Pareto, métricas y SVG
 instances/        N10.json, N15.json, N20.json y N25.json
 tests/            Oráculos exhaustivos, batería, geometría y métricas
 results/          Resultados originales, CSV, entorno y figuras
+results/panel_resultados.html  Panel interactivo autónomo
 docs/             Memoria PDF y correspondencia con los apuntes
 run.py            Comando único de experimentación
+visualizar_resultados.py  Regenerar el panel sin ejecutar optimizadores
+ABRIR_RESULTADOS.html  Acceso directo al panel del proyecto extraído
 generate_instances.py  Generador determinista y testigos de factibilidad
 verify_results.py Validación de todas las soluciones guardadas
 build_report.py   Generador opcional de la memoria PDF
@@ -91,28 +123,21 @@ Para cada uno de distancia, riesgo y energía, la suma de mínimos arcos salient
 
 ## Memoria y fuentes
 
-La memoria final está en `docs/Actividad_2_Drones_Juan_Parrales.pdf`. Los PDF facilitados son la fuente principal. Hay discrepancias entre los títulos y parte de sus contenidos; `docs/FUENTES.md` identifica las páginas realmente utilizadas. Solo se añade una referencia primaria complementaria para el indicador de hipervolumen.
+La memoria está en `docs/Actividad_2_Drones_Juan_Parrales.docx`, con copia PDF de siete páginas. El panel complementa esa memoria y permite explorar las mismas mediciones. Los PDF facilitados son la fuente principal. Hay discrepancias entre los títulos y parte de sus contenidos; `docs/FUENTES.md` identifica las páginas realmente utilizadas. Solo se añade una referencia primaria complementaria para el indicador de hipervolumen.
 
-Para regenerar la memoria, opcionalmente:
+Para generar un PDF a partir de las mediciones con el generador base, opcionalmente:
 
 ```bash
 python -m pip install -r requirements-report.txt
 python build_report.py
 ```
 
-El núcleo no requiere instalar este paquete. Se usa ReportLab exclusivamente para generar la memoria; las figuras SVG y los experimentos no lo importan.
+El núcleo y el panel no requieren instalar este paquete. Se usa ReportLab exclusivamente para generar el PDF base; las figuras SVG, el panel y los experimentos no lo importan. La edición de presentación del Word se entrega como documento editable y no se sobrescribe al ejecutar el programa.
 
-## Preparado para GitHub o GitLab
+## Repositorio y actualización
 
-Este paquete se entrega listo para crear un repositorio nuevo. No se ha publicado y no se inventa una URL. Cuando esté creado, subir esta carpeta (no los apuntes docentes), añadir su URL a `docs/REPOSITORIO.txt` y pasar `--repo-url URL` a `build_report.py` para incorporar el enlace verificado a la memoria.
+Repositorio del trabajo: https://github.com/Hawkmoon91/Actividad_2_Drones_Proyecto_Completo.
 
-```bash
-git init
-git add .
-git commit -m "Actividad 2: rutas multiobjetivo de drones"
-git branch -M main
-git remote add origin URL_REAL_DEL_REPOSITORIO
-git push -u origin main
-```
+Para actualizarlo, subir el contenido de esta carpeta al repositorio, incluyendo `common/dashboard.py`, `common/dashboard_template.html`, `visualizar_resultados.py`, `ABRIR_RESULTADOS.html`, `run.py` y el panel generado. El navegador de archivos de GitHub puede mostrar el código del HTML: para usar el panel, descargarlo y abrirlo en el navegador.
 
-Sustituir `URL_REAL_DEL_REPOSITORIO` por la URL del repositorio vacío creado en la cuenta del estudiante. Revisar la memoria antes de la entrega en el aula virtual.
+El panel es una herramienta adicional de consulta. La entrega académica mantiene la memoria PDF de hasta siete páginas, código, dataset, cinco réplicas y los gráficos exigidos por el enunciado.

@@ -1,0 +1,11 @@
+{
+  "scenarios": 4,
+  "seeds_per_scenario": 5,
+  "abc_selection": true,
+  "priority_change": true,
+  "empty_filter": true,
+  "csv_download": true,
+  "mobile_no_overflow": true,
+  "page_errors": [],
+  "external_requests": []
+}
