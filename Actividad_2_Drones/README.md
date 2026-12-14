@@ -2,9 +2,14 @@
 
 **Autor:** Juan Parrales Amuedo. Asignatura: Diseño Avanzado de Algoritmos.
 
-## Ver los resultados con gráficos
+## Consultar los resultados
 
-**Extrae el ZIP y abre `ABRIR_RESULTADOS.html` con doble clic.** El panel ya contiene los resultados guardados: no necesitas instalar Python, conexión a Internet ni un servidor para consultarlo.
+- **En vivo con Python 3.10 o posterior**. En Windows, abre `VER_EN_VIVO.cmd`. En cualquier sistema, ejecuta `python visualizar_resultados.py --live` desde la carpeta del proyecto. Se abre una página local en el navegador. Mantén la terminal abierta y pulsa Ctrl+C para terminar.
+- **Sin Python**. Abre `ABRIR_RESULTADOS.html` para consultar la última copia generada. Si ejecutas de nuevo `python run.py`, recarga la página para ver las mediciones nuevas.
+
+El modo en vivo comprueba cada 1,5 segundos los cambios en `results/runs.json`, las instancias y los datos del entorno. Recalcula las métricas y regenera el panel y `results/resumen_legible.csv`. Si la lectura falla, conserva la última vista válida y muestra un aviso. El HTML descargado por separado es una copia estática. Los cambios locales no se publican automáticamente en GitHub.
+
+La fuente de mediciones es `runs.json`. Los ficheros `summary.json`, `normalization.json` y los CSV son productos derivados. Editarlos por separado no cambia el panel. Para otros resultados, usa `python visualizar_resultados.py --live --results otra_carpeta` y, si corresponde, indica los archivos de instancia con `--instances`. Para actualizar las figuras SVG independientes y el resto de informes experimentales, ejecuta `python run.py`. El Word y el PDF se mantienen como documentos de la entrega.
 
 El panel permite:
 

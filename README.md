@@ -4,13 +4,13 @@
 
 Comparación de branch-and-bound multiobjetivo, inserción geométrica y simulated annealing multipeso sobre cuatro instancias de 10, 15, 20 y 25 destinos. Incluye cinco réplicas por técnica e instancia, resultados medidos, código, pruebas y memoria en Word.
 
-## Ver los resultados con gráficos
+## Panel de resultados
 
-1. Pulsa **Code → Download ZIP** y extrae el archivo descargado.
-2. Entra en la carpeta **`Actividad_2_Drones`** del proyecto extraído.
-3. Abre **`ABRIR_RESULTADOS.html`** con doble clic.
+Descarga el proyecto desde **Code → Download ZIP**, extrae el ZIP y entra en `Actividad_2_Drones`.
 
-El panel funciona sin instalar Python, sin servidor y sin conexión a Internet. Permite comparar tiempo, memoria, hipervolumen y diversidad; seleccionar una réplica y un punto de Pareto; ver su ruta, zonas restringidas, recargas y batería; y exportar gráficos SVG y datos CSV. Identifica las ejecuciones de B&B que alcanzaron el límite y carecen de certificado de optimalidad.
+**Actualización automática**. Abre `VER_EN_VIVO.cmd` en Windows o ejecuta `python visualizar_resultados.py --live` con Python 3.10 o posterior. Mantén abierta la terminal. El navegador detecta cambios en `results/runs.json` cada 1,5 segundos y actualiza la comparativa, las rutas y el CSV legible. Los resúmenes son derivados, por lo que editarlos no cambia las mediciones.
+
+**Copia sin Python**. Abre `ABRIR_RESULTADOS.html` con doble clic. Tras repetir los experimentos con `python run.py`, recarga el HTML para ver los nuevos datos.
 
 El [panel autónomo](Actividad_2_Drones/results/panel_resultados.html) también se puede descargar y abrir por separado. GitHub muestra el código fuente del HTML; para usar los controles hay que abrir el archivo descargado en un navegador.
 

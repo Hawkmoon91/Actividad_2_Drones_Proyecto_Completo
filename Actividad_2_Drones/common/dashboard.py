@@ -39,8 +39,15 @@ def battery_profile(inst,sol):
 def prepare_payload(results,instance_paths):
     results=Path(results)
     runs=json.loads((results/'runs.json').read_text(encoding='utf-8'))
-    summary=json.loads((results/'summary.json').read_text(encoding='utf-8'))
-    norms=json.loads((results/'normalization.json').read_text(encoding='utf-8'))
+    from .statistics_report import summarize, ALGORITHMS
+    if not runs:
+        raise ValueError('No hay mediciones.')
+    for n in {r['N'] for r in runs}:
+        group = [r for r in runs if r['N'] == n]
+        keys = {(r['seed'], r['algorithm']) for r in group}
+        if len(keys) != len(group) or keys != {(r['seed'], a) for r in group for a in ALGORITHMS}:
+            raise ValueError('Faltan métodos o hay réplicas duplicadas.')
+    summary, norms = summarize(runs)
     envpath=results/'environment.json'
     env=json.loads(envpath.read_text(encoding='utf-8')) if envpath.exists() else {}
     models={}
